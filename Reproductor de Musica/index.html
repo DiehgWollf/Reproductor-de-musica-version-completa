@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinfony Music - Reproductor Premium</title>
+    
+    <!-- FUENTES DE GOOGLE: Exo es una tipografía súper moderna y futurista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:ital,wght=0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <!-- ENLACE AL ARCHIVO CSS EXTERNO (La estética de la app) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="default">
+
+    <!-- BARRA SUPERIOR (Logo, Buscador, Selector de Temas y Perfil) -->
+    <header class="top-bar">
+        <div class="logo-section">
+            <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" title="Logo Sinfony">
+                <defs>
+                    <linearGradient id="brownHair" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#b8a79d" />
+                        <stop offset="100%" stop-color="#736156" />
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="rgba(141, 128, 120, 0.08)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1.5"/>
+                <path d="M 67.5,53.5 C 70.5,53.5 72,56 72,59 C 72,62 69.5,63.5 67,63" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1.2" fill="#fffdfa" stroke-linejoin="round"/>
+                <ellipse cx="45" cy="57" rx="23" ry="17" transform="rotate(-3, 45, 57)" fill="#fffdfa" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1"/>
+                <path d="M 21,52 C 14,41 22,23 35,25 C 41,15 56,14 62,23 C 71,19 79,27 76,38 C 79.5,43 76.5,52 71,51 C 67,46 61,44 61,42 C 61,41 55,42 51,43.5 C 45,47 41,46 36.5,41 C 29,41 24,43 21,52 Z" fill="url(#brownHair)" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M 30,32 C 27,27.5 33.5,22 39,25" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M 49,21 C 52,17 60,20 58.5,26" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="logo-text">Sinfony Music</span>
+        </div>
+
+        <!-- Buscador Inteligente -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Buscar canción o artista..." autocomplete="off">
+        </div>
+
+        <!-- Acciones en el extremo derecho -->
+        <div class="right-header-actions">
+            <!-- Icono y Dropdown de Mini Personalizador de la App -->
+            <div class="mini-app-container">
+                <div class="mini-app-widget" id="mini-app-trigger" title="Personalizar Mini Sinfony 🎧">
+                    <svg class="mini-app-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="4" width="36" height="32" rx="6" fill="#131376" stroke="#9b2998" stroke-width="1.5"/>
+                        <path d="M2 10V10C2 6.68629 4.68629 4 8 4H32C35.3137 4 38 6.68629 38 10V10H2V10Z" fill="#070745" />
+                        <circle cx="34" cy="7" r="1.5" fill="#9b2998" />
+                        <rect x="5" y="13" width="6" height="19" rx="1.5" fill="#35269b" opacity="0.8"/>
+                        <rect x="29" y="13" width="6" height="19" rx="1.5" fill="#35269b" opacity="0.8"/>
+                        <rect x="13" y="13" width="14" height="14" rx="3" fill="#000" stroke="#9b2998" stroke-width="1"/>
+                        <circle cx="20" cy="20" r="5" fill="#2d2d2d" />
+                        <circle cx="20" cy="20" r="1.5" fill="#ff007f" />
+                        <line x1="23" y1="15" x2="21" y2="19" stroke="#ffffff" stroke-width="0.8" />
+                        <line x1="8" y1="29" x2="32" y2="29" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1" />
+                        <circle cx="15" cy="29" r="1" fill="#9b2998" />
+                    </svg>
+                </div>
+
+                <!-- Caja Flotante de Selección de Temas -->
+                <div class="mini-app-dropdown" id="mini-app-dropdown">
+                    <h4>Diseño en Miniatura</h4>
+                    
+                    <!-- Réplica en miniatura de la App -->
+                    <div class="mockup-viewport" data-theme="default">
+                        <div class="m-top-bar">
+                            <div class="m-logo"></div>
+                            <div class="m-search"></div>
+                            <div class="m-profile"></div>
+                        </div>
+                        <div class="m-body-layout">
+                            <div class="m-sidebar">
+                                <div class="m-item"></div>
+                                <div class="m-item"></div>
+                            </div>
+                            <div class="m-main-view">
+                                <div class="m-vinyl">
+                                    <div class="m-vinyl-center"></div>
+                                </div>
+                            </div>
+                            <div class="m-right-sidebar">
+                                <div class="m-track"></div>
+                                <div class="m-track"></div>
+                            </div>
+                        </div>
+                        <div class="m-bottom-bar">
+                            <div class="m-progress"></div>
+                            <div class="m-controls"></div>
+                        </div>
+                    </div>
+
+                    <!-- Paletas de Colores de Sinfony -->
+                    <div class="palette-selector-section">
+                        <p>Selecciona una Paleta de Color:</p>
+                        <div class="palette-circles-grid">
+                            <button class="palette-circle-btn active" data-theme="default" style="background-color: #9b2998;" title="Predeterminada"></button>
+                            <button class="palette-circle-btn" data-theme="cyberpunk" style="background-color: #ff3d94;" title="Cyberpunk Dreams"></button>
+                            <button class="palette-circle-btn" data-theme="crimson" style="background-color: #b3000c;" title="Crimson Depths"></button>
+                            <button class="palette-circle-btn" data-theme="tropical" style="background-color: #f1c40e;" title="Tropical Sunset"></button>
+                            <button class="palette-circle-btn" data-theme="crazygreen" style="background-color: #4cae4f;" title="Crazy Green Fun"></button>
+                            <button class="palette-circle-btn" data-theme="celestial" style="background-color: #00a5e0;" title="Celestial Dreamscape"></button>
+                            <button class="palette-circle-btn" data-theme="orangesunset" style="background-color: #ff6d2e;" title="Orange Sunset"></button>
+                            <button class="palette-circle-btn" data-theme="rusticharvest" style="background-color: #f6120e;" title="Rustic Harvest Hues"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perfil del Usuario -->
+            <div class="profile-container">
+                <button class="profile-trigger-btn" id="profile-trigger-btn" title="Mi Cuenta de Sinfony">
+                    <img id="nav-avatar-img" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="Mi Foto">
+                </button>
+                
+                <!-- Panel de edición del perfil del melómano -->
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <div class="profile-preview-section">
+                        <img id="preview-avatar-img" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="Foto Perfil">
+                        <div class="profile-preview-details">
+                            <h4 id="preview-username-text">Melómano Sinfony</h4>
+                            <p id="preview-bio-text">¡Sinfonías cósmicas y ritmos lofi! ☕🎶</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-edit-section">
+                        <div class="edit-item">
+                            <label>Editar foto de la cuenta:</label>
+                            <label class="custom-avatar-upload">
+                                <input type="file" id="edit-avatar-file" accept="image/*">
+                                Cambiar Foto de Perfil 📷
+                            </label>
+                        </div>
+                        <div class="edit-item">
+                            <label for="edit-username-input">Nombre de usuario:</label>
+                            <input type="text" id="edit-username-input" value="Melómano Sinfony" placeholder="Pon tu apodo..." autocomplete="off">
+                        </div>
+                        <div class="edit-item">
+                            <label for="edit-bio-input">Presentación:</label>
+                            <textarea id="edit-bio-input" placeholder="Cuéntanos qué música te gusta..." rows="2" autocomplete="off"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="profile-action-section">
+                        <button class="btn-save-profile" id="save-profile-btn">Guardar Cambios</button>
+                    </div>
+
+                    <!-- Botón de subida de música local -->
+                    <div class="profile-upload-section">
+                        <h5 class="upload-section-title">Subir mis canciones 🎵</h5>
+                        <p class="upload-section-subtitle">Añade música desde tu ordenador para escucharla aquí mismo en la app.</p>
+                        <label class="custom-local-upload">
+                            <input type="file" id="local-audio-file" accept="audio/*" multiple>
+                            Elegir archivos de audio 📤
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CUERPO DE LA APLICACIÓN -->
+    <div class="app-container">
+        <!-- Panel Izquierdo: Gestión de Playlists -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="header-left">
+                    <button class="btn-toggle-sidebar" id="toggle-sidebar-btn" title="Minimizar Playlist">☰</button>
+                    <span class="sidebar-title-text">Mi Playlist</span>
+                </div>
+                <button class="btn-add-playlist" id="open-modal-btn" title="Crear Playlist Personalizada">+</button>
+            </div>
+            <div class="playlist" id="playlist"></div>
+        </div>
+
+        <!-- Panel Central: Tocadiscos de vinilo -->
+        <div class="main-view">
+            <div class="deck-glow-backdrop"></div>
+
+            <!-- Ilustraciones de tocadiscos (Con fallbacks de Unsplash) -->
+            <img src="IMG-20260527-WA0003.png" onerror="this.src='https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=200&h=200&fit=crop'" alt="Decoración Izquierda" class="deck-decor-left">
+            <img src="IMG-20260527-WA0002.png" onerror="this.src='https://images.unsplash.com/photo-1515462277126-270d878326e5?w=200&h=200&fit=crop'" alt="Decoración Derecha" class="deck-decor-right">
+
+            <!-- Estructura del Plato y Brazo con Aguja -->
+            <div class="turntable-deck" id="cover-container">
+                <div class="turntable-platter">
+                    <div class="main-vinyl" id="main-vinyl">
+                        <div class="vinyl-grooves"></div>
+                        <div class="main-vinyl-center">
+                            <img id="cover" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=400&fit=crop" onerror="this.src='https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&h=400&fit=crop'" alt="Portada de canción actual">
+                        </div>
+                    </div>
+                </div>
+                <div class="tonearm-assembly">
+                    <div class="tonearm-pivot"></div>
+                    <div class="tonearm-arm">
+                        <div class="tonearm-headshell">
+                            <div class="tonearm-needle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detalles de canción central -->
+            <div class="main-info">
+                <h2 id="title">Cargando canción...</h2>
+                <p id="artist">Artista</p>
+            </div>
+        </div>
+
+        <!-- Panel Derecho: Lista detallada de todas las canciones con filtros -->
+        <div class="right-sidebar">
+            <div class="right-sidebar-header">Lista de Canciones</div>
+            
+            <div class="sort-options">
+                <button class="sort-btn active" id="sort-recent" title="Ordenar por Más Recientes">Recientes 📅</button>
+                <button class="sort-btn" id="sort-played" title="Ordenar por Más Reproducidas">Reproducciones 🎧</button>
+                <button class="sort-btn" id="sort-alpha" title="Ordenar Alfabéticamente">A-Z 🔤</button>
+                <button class="sort-btn" id="sort-popular" title="Ordenar por Ranking de Popularidad">Popular 🔥</button>
+            </div>
+
+            <div class="right-songs-list" id="right-songs-list"></div>
+        </div>
+    </div>
+
+    <!-- CONTROLADORES REPRODUCTORES INFERIORES -->
+    <div class="bottom-player-bar">
+        <div class="timeline-container">
+            <input type="range" id="progress-bar" min="0" max="100" value="0">
+        </div>
+
+        <!-- Izquierda: Portada miniatura y datos de la canción -->
+        <div class="bar-left">
+            <div class="mini-cover">
+                <img id="mini-cover-img" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&h=200&fit=crop" onerror="this.src='https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=200&h=200&fit=crop'" alt="Miniatura">
+            </div>
+            <div class="bar-song-details">
+                <h4 id="bar-title">Canción</h4>
+                <p id="bar-artist">Artista</p>
+            </div>
+        </div>
+
+        <!-- Centro: Botones de control de flujo -->
+        <div class="bar-center">
+            <button class="btn-nav" id="prevBtn" title="Anterior (Flecha Izquierda)">Anterior ⏮</button>
+            <button class="btn-play" id="playBtn" title="Play/Pausa (Espacio)">▶</button>
+            <button class="btn-nav" id="nextBtn" title="Siguiente (Flecha Derecha)">⏭ Siguiente</button>
+        </div>
+
+        <!-- Derecha: Tiempos, modos Loop, Shuffle y barra de volumen -->
+        <div class="bar-right">
+            <div class="time-display">
+                <span id="current-time">0:00</span> / <span id="duration-time">0:00</span>
+            </div>
+
+            <button class="shuffle-btn" id="shuffleBtn" title="Modo: Aleatorio Desactivado 🔀">🔀</button>
+            <button class="loop-btn" id="loopBtn" title="Modo: Siguiente Canción 🔁">🔁</button>
+            
+            <div class="volume-control" id="volumeControl">
+                <button class="volume-btn" id="volumeIcon" title="Silenciar/Activar Sonido"></button>
+                <div class="volume-slider-container">
+                    <input type="range" class="volume-slider" id="volume-bar" min="0" max="100" value="70">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CREACIÓN DE PLAYLISTS PERSONALIZADAS -->
+    <div class="modal-overlay" id="playlist-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Crear Nueva Playlist</h3>
+                <button class="btn-close-modal" id="close-modal-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="playlist-name">Nombre de la Playlist:</label>
+                    <input type="text" id="playlist-name" placeholder="Ej: Mis Favoritas 💖" autocomplete="off">
+                </div>
+                
+                <div class="form-group">
+                    <label>Imagen de Portada (Sube una foto):</label>
+                    <label class="custom-file-upload">
+                        <input type="file" id="playlist-image-file" accept="image/*">
+                        Seleccionar Foto 🖼️
+                    </label>
+                    <div id="image-preview-container" class="image-preview-box">
+                        <span>Sin imagen seleccionada</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Selecciona las canciones que quieras incluir:</label>
+                    <div class="songs-selection-list" id="modal-songs-list"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" id="cancel-modal-btn">Cancelar</button>
+                <button class="btn-modal-create" id="create-playlist-btn">Crear Playlist</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ETIQUETA DE AUDIO REAL (Controla el motor de sonido nativo de HTML5) -->
+    <audio id="audio-player"></audio>
+
+    <!-- ENLACE AL ARCHIVO JAVASCRIPT EXTERNO (La mente pensante) -->
+    <script src="script.js"></script>
+</body>
+</html>
